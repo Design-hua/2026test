@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>2026 年度精神状态 & 社交自嘲人设测试</title>
+<style>
+  :root {
+    --bg: #0b0f19;
+    --surface: #131b2e;
+    --surface-2: #1c2742;
+    --text: #f8fafc;
+    --subtext: #94a3b8;
+    --accent: #f43f5e;
+    --accent-2: #a855f7;
+    --accent-3: #22d3ee;
+    --border: rgba(255, 255, 255, 0.09);
+  }
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    -webkit-tap-highlight-color: transparent;
+  }
+  body {
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
+    background: radial-gradient(circle at 15% 10%, rgba(168, 85, 247, 0.22), transparent 42%),
+                radial-gradient(circle at 85% 20%, rgba(244, 63, 94, 0.18), transparent 45%),
+                var(--bg);
+    color: var(--text);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 16px;
+    line-height: 1.55;
+  }
+  .app {
+    width: 100%;
+    max-width: 460px;
+    background: rgba(19, 27, 46, 0.9);
+    backdrop-filter: blur(18px);
+    border: 1px solid var(--border);
+    border-radius: 26px;
+    padding: 26px 20px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  }
+  .pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12px;
+    font-weight: 600;
+    color: #fda4af;
+    background: rgba(244, 63, 94, 0.14);
+    border: 1px solid rgba(244, 63, 94, 0.3);
+    padding: 5px 12px;
+    border-radius: 999px;
+    margin-bottom: 14px;
+  }
+  h1 {
+    font-size: 23px;
+    font-weight: 800;
+    line-height: 1.32;
+    letter-spacing: -0.3px;
+    margin-bottom: 10px;
+    background: linear-gradient(120deg, #ffffff 0%, #fbcfe8 55%, #c4b5fd 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  .subtitle {
+    font-size: 13.5px;
+    color: var(--subtext);
+    margin-bottom: 22px;
+  }
+  .stats-row {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 10px;
+    margin-bottom: 24px;
+  }
+  .stat-card {
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    padding: 12px 8px;
+    text-align: center;
+  }
+  .stat-card strong {
+    display: block;
+    font-size: 16px;
+    color: #fff;
+  }
+  .stat-card span {
+    font-size: 11px;
+    color: var(--subtext);
+  }
+  .btn {
+    width: 100%;
+    border: none;
+    border-radius: 15px;
+    padding: 15px 18px;
+    font-size: 15.5px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: transform 0.14s ease, opacity 0.15s ease, box-shadow 0.15s ease;
+  }
+  .btn:active {
+    transform: scale(0.98);
+  }
+  .btn-primary {
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent) 0%, var(--accent-2) 100%);
+    box-shadow: 0 10px 24px rgba(244, 63, 94, 0.28);
+  }
+  .btn-ghost {
+    margin-top: 10px;
+    color: var(--text);
+    background: rgba(255, 255, 255, 0.06);
+    border: 1px solid var(--border);
+    font-size: 13.5px;
+    padding: 12px 16px;
+  }
+  .hidden {
+    display: none;
+  }
+  .progress-header {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: var(--subtext);
+    margin-bottom: 8px;
+  }
+  .progress-track {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+    margin-bottom: 20px;
+  }
+  .progress-fill {
+    height: 100%;
+    width: 0%;
+    background: linear-gradient(90deg, var(--accent-3), var(--accent-2), var(--accent));
+    transition: width 0.28s ease;
+  }
+  .question-text {
+    font-size: 17.5px;
+    font-weight: 700;
+    line-height: 1.48;
+    margin-bottom: 18px;
+  }
+  .options-list {
+    display: flex;
+    flex-direction: column;
+    gap: 11px;
+  }
+  .option-item {
+    text-align: left;
+    background: var(--surface-2);
+    border: 1px solid var(--border);
+    color: var(--text);
+    padding: 14px 15px;
+    border-radius: 15px;
+    font-size: 13.8px;
+    line-height: 1.5;
+    cursor: pointer;
+    transition: all 0.15s ease;
+  }
+  .option-item:hover, .option-item:active {
+    border-color: rgba(244, 63, 94, 0.6);
+    background: rgba(244, 63, 94, 0.12);
+  }
+  .result-card {
+    background: linear-gradient(155deg, rgba(28, 39, 66, 0.96) 0%, rgba(49, 24, 68, 0.92) 55%, rgba(19, 27, 46, 0.98) 100%);
+    border: 1px solid rgba(251, 207, 232, 0.28);
+    border-radius: 22px;
+    padding: 22px 18px;
+    margin-bottom: 14px;
+    position: relative;
+    overflow: hidden;
+  }
+  .result-tag {
+    display: inline-block;
+    font-size: 11.5px;
+    font-weight: 700;
+    color: var(--accent-3);
+    background: rgba(34, 211, 238, 0.12);
+    border: 1px solid rgba(34, 211, 238, 0.28);
+    padding: 3px 10px;
+    border-radius: 999px;
+    margin-bottom: 10px;
+  }
+  .persona-title {
+    font-size: 24px;
+    font-weight: 900;
+    line-height: 1.25;
+    color: #fff;
+    margin-bottom: 6px;
+  }
+  .persona-slogan {
+    font-size: 13px;
+    color: #fbcfe8;
+    font-style: italic;
+    margin-bottom: 16px;
+  }
+  .meter-group {
+    margin-bottom: 11px;
+  }
+  .meter-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 12px;
+    color: #cbd5e1;
+    margin-bottom: 4px;
+  }
+  .meter-bg {
+    height: 7px;
+    background: rgba(255, 255, 255, 0.08);
+    border-radius: 999px;
+    overflow: hidden;
+  }
+  .meter-fill {
+    height: 100%;
+    border-radius: 999px;
+    background: linear-gradient(90deg, var(--accent-3), var(--accent));
+  }
+  .lock-panel {
+    margin-top: 16px;
+    padding: 16px 14px;
+    border-radius: 16px;
+    background: rgba(11, 15, 25, 0.72);
+    border: 1px dashed rgba(244, 63, 94, 0.45);
+    text-align: center;
+  }
+  .lock-title {
+    font-size: 14px;
+    font-weight: 700;
+    color: #fda4af;
+    margin-bottom: 6px;
+  }
+  .lock-desc {
+    font-size: 12.5px;
+    color: var(--subtext);
+    margin-bottom: 12px;
+  }
+  .blur-preview {
+    filter: blur(5px);
+    user-select: none;
+    pointer-events: none;
+    opacity: 0.55;
+    font-size: 13px;
+    color: #e2e8f0;
+    margin-bottom: 12px;
+    text-align: left;
+  }
+  .code-row {
+    display: flex;
+    gap: 8px;
+  }
+  .code-input {
+    flex: 1;
+    background: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    border-radius: 12px;
+    padding: 11px 12px;
+    color: #fff;
+    font-size: 14px;
+    outline: none;
+  }
+  .code-input::placeholder {
+    color: #64748b;
+  }
+  .code-btn {
+    border: none;
+    border-radius: 12px;
+    padding: 0 16px;
+    font-size: 13.5px;
+    font-weight: 700;
+    color: #fff;
+    background: linear-gradient(135deg, var(--accent), var(--accent-2));
+    cursor: pointer;
+    white-space: nowrap;
+  }
+  .code-error {
+    color: #fb7185;
+    font-size: 12px;
+    margin-top: 8px;
+    display: none;
+  }
+  .detail-box {
+    margin-top: 16px;
+    padding-top: 14px;
+    border-top: 1px solid rgba(255, 255, 255, 0.12);
+    font-size: 13.5px;
+    color: #f1f5f9;
+  }
+  .detail-box p {
+    margin-bottom: 9px;
+  }
+  .roast-box {
+    background: rgba(255, 255, 255, 0.07);
+    border-left: 3px solid var(--accent);
+    padding: 10px 12px;
+    border-radius: 0 12px 12px 0;
+    font-size: 13px;
+    color: #fde68a;
+    margin-top: 10px;
+  }
+  .footnote {
+    text-align: center;
+    font-size: 11px;
+    color: var(--subtext);
+    margin-top: 14px;
+  }
+</style>
+</head>
+<body>
+  <div class="app">
+    <div id="intro-view">
+      <div class="pill">2026 年底精神状态盘点</div>
+      <h1>你的 2026 年度精神状态 & 社交自嘲人设</h1>
+      <p class="subtitle">不讲大道理，专戳真实瞬间。8 道情境题，测出你今年最真实的精神状态、社交防线与自嘲人设，解锁专属鉴定卡。</p>
+      <div class="stats-row">
+        <div class="stat-card"><strong>8 题</strong><span>日常真实场景</span></div>
+        <div class="stat-card"><strong>60 秒</strong><span>免费先测标签</span></div>
+        <div class="stat-card"><strong>4 人设</strong><span>口令解锁报告</span></div>
+      </div>
+      <button class="btn btn-primary" onclick="startTest()">免费开始测试</button>
+      <p class="footnote">仅供娱乐自测与社交分享，不构成专业心理评估</p>
+    </div>
+
+    <div id="quiz-view" class="hidden">
+      <div class="progress-header">
+        <span id="step-text">第 1 / 8 题</span>
+        <span id="pct-text">13%</span>
+      </div>
+      <div class="progress-track">
+        <div class="progress-fill" id="pct-bar"></div>
+      </div>
+      <div class="question-text" id="q-text"></div>
+      <div class="options-list" id="opts-list"></div>
+      <button class="btn btn-ghost" id="back-btn" onclick="goBack()">返回上一题</button>
+    </div>
+
+    <div id="result-view" class="hidden">
+      <div class="result-card" id="result-card">
+        <div class="result-tag">2026 社交自嘲人设鉴定书</div>
+        <div class="persona-title" id="r-title"></div>
+        <div class="persona-slogan" id="r-slogan"></div>
+        <div id="meters-wrap"></div>
+
+        <div class="lock-panel" id="lock-panel">
+          <div class="lock-title">🔒 完整精神状态画像 & 年底避坑提示已生成</div>
+          <div class="blur-preview">
+            2026 精神状态深度拆解：你在关键节点的真实心理防线与社交消耗来源已定位，点击输入兑换码查看完整判词与2027行动建议……
+          </div>
+          <div class="lock-desc">输入自动发货获取的「专属解锁口令」即可展开完整报告</div>
+          <div class="code-row">
+            <input type="text" id="unlock-input" class="code-input" placeholder="输入兑换码解锁完整报告" />
+            <button class="code-btn" onclick="verifyCode()">立即解锁</button>
+          </div>
+          <div class="code-error" id="code-error">口令不正确，请检查是否有多余空格后重试</div>
+        </div>
+
+        <div class="detail-box hidden" id="unlocked-detail">
+          <p id="r-state"></p>
+          <p id="r-social"></p>
+          <div class="roast-box" id="r-roast"></div>
+        </div>
+      </div>
+
+      <button class="btn btn-primary hidden" id="share-btn" onclick="showShareTip()">截图保存完整结果卡</button>
+      <button class="btn btn-ghost" onclick="resetTest()">重新测试一次</button>
+      <p class="footnote">解锁后长按或手机截屏即可保存完整卡片</p>
+    </div>
+  </div>
+
+  <script>
+    // 有效解锁口令列表（可自由增改，不区分大小写）
+    const VALID_CODES = ["VIP2026", "2026OK", "TEST99", "8888", "VIBE01", "VIBE02", "VIBE03"];
+
+    const QUESTIONS = [
+      {
+        q: "1. 年底收尾阶段，突然被塞进一个“顺手帮看一眼”的临时任务，你的第一反应是？",
+        opts: [
+          { t: "表面微笑“没问题”，心里迅速盘算这事要占多少时间、能不能甩回去", s: { cool: 3, burst: 0, clear: 2, heal: 1 } },
+          { t: "眉头一皱直接开干，想着早做完早解脱，顺便看看有没有顺带搞定的空间", s: { cool: 0, burst: 3, clear: 1, heal: 1 } },
+          { t: "先问清楚截止时间和验收标准，不急着接锅，防止越帮越忙", s: { cool: 1, burst: 0, clear: 3, heal: 1 } },
+          { t: "先深呼吸，做完该做的就停手，绝不为了别人的急事透支自己晚上休息", s: { cool: 1, burst: 0, clear: 1, heal: 3 } }
+        ]
+      },
+      {
+        q: "2. 群聊里有人发了一段很长、很绕、充满情绪或黑话的发言，你通常会？",
+        opts: [
+          { t: "已读不回，等别人吵完或总结完再看最后一句结论", s: { cool: 3, burst: 0, clear: 2, heal: 1 } },
+          { t: "立刻下场精炼成三句话，顺便把行动方案抛出来推进节奏", s: { cool: 0, burst: 3, clear: 1, heal: 0 } },
+          { t: "一眼看穿重点和潜台词，默默在心里给这出戏打个分", s: { cool: 1, burst: 0, clear: 3, heal: 1 } },
+          { t: "直接把群消息免打扰，把注意力留给眼前真正舒服的事", s: { cool: 1, burst: 0, clear: 1, heal: 3 } }
+        ]
+      },
+      {
+        q: "3. 回看 2026 这一年，你最常对自己说的一句自嘲是？",
+        opts: [
+          { t: "“我不是躺平，我只是在等一个值得出手的时机。”", s: { cool: 3, burst: 0, clear: 1, heal: 1 } },
+          { t: "“本来只想试一下，怎么一不小心又整出这么多活？”", s: { cool: 0, burst: 3, clear: 1, heal: 0 } },
+          { t: "“道理我都懂，但人类总得亲自撞一下南墙才甘心。”", s: { cool: 1, burst: 1, clear: 3, heal: 0 } },
+          { t: "“只要电量还没归零，怎么折腾都算回本。”", s: { cool: 0, burst: 1, clear: 1, heal: 3 } }
+        ]
+      },
+      {
+        q: "4. 社交场合里遇到尴尬冷场或强行尬聊，你的本能动作是？",
+        opts: [
+          { t: "稳稳接住话头，用一句平和又不失礼貌的话把场子圆过去", s: { cool: 3, burst: 1, clear: 1, heal: 0 } },
+          { t: "抛个新话题或反问句，直接把节奏带到自己熟悉的主场", s: { cool: 0, burst: 3, clear: 1, heal: 0 } },
+          { t: "礼貌点头微笑，内心毫无波澜甚至有点想笑", s: { cool: 1, burst: 0, clear: 3, heal: 1 } },
+          { t: "找个借口去倒杯水/透透气，给社交电池插上充电线", s: { cool: 1, burst: 0, clear: 1, heal: 3 } }
+        ]
+      },
+      {
+        q: "5. 刷到各种“年度复盘/搞钱路线/新工具教程”时，你的精神状态是？",
+        opts: [
+          { t: "先存进收藏夹吃灰，等哪天系统梳理时再统一消化", s: { cool: 3, burst: 0, clear: 1, heal: 1 } },
+          { t: "看到觉得能用上的立刻动手试一轮，不试心里痒痒的", s: { cool: 0, burst: 3, clear: 1, heal: 0 } },
+          { t: "先挑出哪些是真干货、哪些是贩卖焦虑，过滤掉水分再看", s: { cool: 1, burst: 0, clear: 3, heal: 1 } },
+          { t: "看一眼乐一乐就行，不跟风焦虑，按自己的步子来", s: { cool: 1, burst: 0, clear: 1, heal: 3 } }
+        ]
+      },
+      {
+        q: "6. 当计划赶不上变化、事情突然卡壳时，你最像下面哪一种？",
+        opts: [
+          { t: "先稳住阵脚，把备选方案A/B/C在脑子里过一遍", s: { cool: 3, burst: 1, clear: 1, heal: 0 } },
+          { t: "越卡越想冲一把，换个切口硬生生撕开一个口子", s: { cool: 0, burst: 3, clear: 1, heal: 0 } },
+          { t: "迅速定位是哪一步出了偏差，不抱怨、不内耗，直接改", s: { cool: 1, burst: 1, clear: 3, heal: 0 } },
+          { t: "先放一放，吃顿好的或睡一觉，明天又是新的一天", s: { cool: 0, burst: 0, clear: 1, heal: 3 } }
+        ]
+      },
+      {
+        q: "7. 朋友找你吐槽糟心事，你最自然的回应方式是？",
+        opts: [
+          { t: "先稳住对方情绪，再帮他把乱麻一样的局势理出头绪", s: { cool: 3, burst: 0, clear: 2, heal: 0 } },
+          { t: "直接给建议和行动步骤：“别光愁了，咱现在就这么干”", s: { cool: 0, burst: 3, clear: 1, heal: 0 } },
+          { t: "一针见血点出关键矛盾，顺便用幽默话帮他卸掉包袱", s: { cool: 1, burst: 1, clear: 3, heal: 0 } },
+          { t: "认真陪着听完，顺便提醒他别太往心里去，先照顾好自己", s: { cool: 0, burst: 0, clear: 1, heal: 3 } }
+        ]
+      },
+      {
+        q: "8. 展望 2027 之前，你最想给自己贴的一张新标签是？",
+        opts: [
+          { t: "《深藏不露控场王》——不声不响把事成，稳得一批", s: { cool: 3, burst: 1, clear: 1, heal: 0 } },
+          { t: "《高能破局行动派》——想得到就能做到，结果说话", s: { cool: 0, burst: 3, clear: 1, heal: 0 } },
+          { t: "《人间清醒通透怪》——不被噪音裹挟，活得明明白白", s: { cool: 1, burst: 0, clear: 3, heal: 1 } },
+          { t: "《元气满血回血怪》——抗造耐折腾，快乐永远排第一", s: { cool: 0, burst: 1, clear: 1, heal: 3 } }
+        ]
+      }
+    ];
+
+    const PERSONAS = {
+      cool: {
+        title: "年度冷静控场王",
+        slogan: "“外面风吹雨打，我心里自有算盘。”",
+        state: "2026 精神状态：情绪波动极小，哪怕内心已经翻江倒海，表面依然能维持体面与秩序，擅长在乱局里先看清脉络再落子。",
+        social: "社交自嘲人设：不是高冷，只是懒得在无效热闹里消耗自己；话不多，但一开口往往踩在点子上。",
+        roast: "年底友情提示：控场很帅，但别把所有重担都默默扛成“隐形保姆”，适当把球踢回去更轻松。"
+      },
+      burst: {
+        title: "高能冲刺选手",
+        slogan: "“平时省电待机，关键时刻直接拉满！”",
+        state: "2026 精神状态：属于典型的“节点爆发型”选手，一旦认准目标或遇到机会，推进速度和执行力都会突然飙升。",
+        social: "社交自嘲人设：朋友圈/群里平时安静如鸡，一冒头不是在搞新动作，就是在赶往下一个现场的路上。",
+        roast: "年底友情提示：冲刺很爽，记得给刹车片留点余量，别每次都把自己干到电量告警才想起休息。"
+      },
+      clear: {
+        title: "人间清醒观察员",
+        slogan: "“看破不说破，先拿爆米花坐好。”",
+        state: "2026 精神状态：对情绪内耗、无效社交和夸张话术有天然过滤网，能较快看清事情本质与边界。",
+        social: "社交自嘲人设：嘴上说着“算了算了”，心里其实把前因后果算得门清；既能陪你玩梗，也能随时抽身。",
+        roast: "年底友情提示：看得透是本事，但偶尔允许自己“糊涂一下、开心一下”，不必每件事都当裁判。"
+      },
+      heal: {
+        title: "弹性回血锦鲤",
+        slogan: "“天塌下来先睡一觉，醒来再说。”",
+        state: "2026 精神状态：抗压和自我修复能力在线，遇到糟心事不容易死磕到底，懂得用生活节奏和松弛感给自己回血。",
+        social: "社交自嘲人设：主打一个“不争不抢、先稳自己”，谁情绪上头了都能被你那句“算啦，先吃口饭”给拉回来。",
+        roast: "年底友情提示：回血技能点满了，但别把“先缓一缓”变成“一直缓一缓”，挑一两件小事顺手拿下会更带劲。"
+      }
+    };
+
+    let idx = 0;
+    let picks = new Array(QUESTIONS.length).fill(null);
+
+    function startTest() {
+      document.getElementById("intro-view").classList.add("hidden");
+      document.getElementById("quiz-view").classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const item = QUESTIONS[idx];
+      const pct = Math.round(((idx + 1) / QUESTIONS.length) * 100);
+      document.getElementById("step-text").innerText = `第 ${idx + 1} / ${QUESTIONS.length} 题`;
+      document.getElementById("pct-text").innerText = `${pct}%`;
+      document.getElementById("pct-bar").style.width = `${pct}%`;
+      document.getElementById("q-text").innerText = item.q;
+
+      const wrap = document.getElementById("opts-list");
+      wrap.innerHTML = "";
+      item.opts.forEach((opt, oIdx) => {
+        const btn = document.createElement("button");
+        btn.className = "option-item";
+        btn.innerText = opt.t;
+        btn.onclick = () => pickOption(oIdx);
+        wrap.appendChild(btn);
+      });
+
+      document.getElementById("back-btn").style.visibility = idx === 0 ? "hidden" : "visible";
+    }
+
+    function pickOption(oIdx) {
+      picks[idx] = oIdx;
+      if (idx < QUESTIONS.length - 1) {
+        idx++;
+        renderQuestion();
+      } else {
+        showResult();
+      }
+    }
+
+    function goBack() {
+      if (idx > 0) {
+        idx--;
+        renderQuestion();
+      }
+    }
+
+    function showResult() {
+      const score = { cool: 0, burst: 0, clear: 0, heal: 0 };
+      picks.forEach((oIdx, qIdx) => {
+        const s = QUESTIONS[qIdx].opts[oIdx].s;
+        score.cool += s.cool;
+        score.burst += s.burst;
+        score.clear += s.clear;
+        score.heal += s.heal;
+      });
+
+      const topKey = Object.entries(score).sort((a, b) => b[1] - a[1])[0][0];
+      const persona = PERSONAS[topKey];
+
+      document.getElementById("quiz-view").classList.add("hidden");
+      document.getElementById("result-view").classList.remove("hidden");
+
+      document.getElementById("r-title").innerText = persona.title;
+      document.getElementById("r-slogan").innerText = persona.slogan;
+      document.getElementById("r-state").innerText = persona.state;
+      document.getElementById("r-social").innerText = persona.social;
+      document.getElementById("r-roast").innerText = persona.roast;
+
+      const names = {
+        cool: "冷静控场指数",
+        burst: "高能冲刺指数",
+        clear: "人间清醒指数",
+        heal: "弹性回血指数"
+      };
+
+      const meters = document.getElementById("meters-wrap");
+      meters.innerHTML = "";
+      Object.entries(score).forEach(([k, val]) => {
+        const pct = Math.min(98, Math.max(40, Math.round((val / 24) * 100)));
+        meters.innerHTML += `
+          <div class="meter-group">
+            <div class="meter-label"><span>${names[k]}</span><span>${pct}%</span></div>
+            <div class="meter-bg"><div class="meter-fill" style="width:${pct}%"></div></div>
+          </div>
+        `;
+      });
+
+      if (localStorage.getItem("vibe_2026_unlocked") === "1") {
+        unlockUI();
+      } else {
+        document.getElementById("lock-panel").classList.remove("hidden");
+        document.getElementById("unlocked-detail").classList.add("hidden");
+        document.getElementById("share-btn").classList.add("hidden");
+      }
+    }
+
+    function verifyCode() {
+      const raw = document.getElementById("unlock-input").value.trim().toUpperCase();
+      const errEl = document.getElementById("code-error");
+      if (VALID_CODES.includes(raw)) {
+        errEl.style.display = "none";
+        localStorage.setItem("vibe_2026_unlocked", "1");
+        unlockUI();
+      } else {
+        errEl.style.display = "block";
+      }
+    }
+
+    function unlockUI() {
+      document.getElementById("lock-panel").classList.add("hidden");
+      document.getElementById("unlocked-detail").classList.remove("hidden");
+      document.getElementById("share-btn").classList.remove("hidden");
+    }
+
+    function showShareTip() {
+      alert("直接用手机截屏即可保存你的专属【2026 社交自嘲人设卡】，发朋友圈、小红书或群里接龙都很合适！");
+    }
+
+    function resetTest() {
+      idx = 0;
+      picks = new Array(QUESTIONS.length).fill(null);
+      document.getElementById("result-view").classList.add("hidden");
+      document.getElementById("intro-view").classList.remove("hidden");
+    }
+  </script>
+</body>
+</html>
