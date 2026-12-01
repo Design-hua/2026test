@@ -1,1 +1,736 @@
 <!DOCTYPE html><html lang="zh-CN"><head><meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0"><title>2026 Test</title><style>body { font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; margin: 0; padding: 20px; background: #f6f8fa; } .container { max-width: 800px; margin: 0 auto; background: #fff; border-radius: 8px; padding: 24px; box-shadow: 0 2px 8px rgba(0,0,0,0.1); } .stats-row { display: flex; gap: 16px; margin-bottom: 24px; } .stat-card { flex: 1; padding: 16px; background: #f1f5f9; border-radius: 6px; text-align: center; } .code-row { display: flex; gap: 12px; margin-top: 16px; } .code-input { flex: 1; padding: 10px 14px; border: 1px solid #d0d7de; border-radius: 6px; font-size: 14px; } .code-btn { padding: 10px 20px; background: #2da44e; color: #fff; border: none; border-radius: 6px; font-weight: 600; cursor: pointer; } @media (max-width: 480px) { .code-row { flex-direction: column; } .code-input, .code-btn { width: 100%; box-sizing: border-box; } .code-btn { padding: 12px 16px; } }</style></head><body><div class="container"><h1>2026 Test</h1><div class="stats-row"><div class="stat-card"><strong>8 题</strong></div><div class="stat-card"><strong>60 秒</strong></div><div class="stat-card"><strong>4 人设</strong></div></div><div class="code-row"><input type="text" class="code-input" placeholder="输入代码..."><button class="code-btn">提交</button></div></div></body></html>
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>2026 年度精神状态 & 社交自嘲人设测试</title>
+  <style>
+    :root {
+      --bg-1: #0b0d17;
+      --bg-2: #17122b;
+      --card: rgba(20, 22, 39, 0.92);
+      --card-border: rgba(255, 255, 255, 0.12);
+      --text: #f5f7ff;
+      --muted: #a4acc4;
+      --accent-a: #38bdf8;
+      --accent-b: #a855f7;
+      --accent-c: #ec4899;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Helvetica Neue", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 15% 15%, rgba(56, 189, 248, 0.16), transparent 45%),
+        radial-gradient(circle at 85% 20%, rgba(168, 85, 247, 0.18), transparent 45%),
+        linear-gradient(160deg, var(--bg-1), var(--bg-2));
+      display: flex;
+      justify-content: center;
+      align-items: flex-start;
+      padding: 20px 14px 48px;
+    }
+
+    .app {
+      width: 100%;
+      max-width: 520px;
+    }
+
+    .panel {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 22px;
+      padding: 24px 20px;
+      box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45);
+      backdrop-filter: blur(12px);
+    }
+
+    .tag-pill {
+      display: inline-block;
+      padding: 5px 12px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.4px;
+      color: #e0f2fe;
+      background: linear-gradient(90deg, rgba(56, 189, 248, 0.25), rgba(168, 85, 247, 0.25));
+      border: 1px solid rgba(125, 211, 252, 0.35);
+      margin-bottom: 14px;
+    }
+
+    h1 {
+      margin: 0 0 10px;
+      font-size: 24px;
+      line-height: 1.32;
+    }
+
+    .subtitle {
+      margin: 0 0 18px;
+      font-size: 14px;
+      line-height: 1.65;
+      color: var(--muted);
+    }
+
+    .meta-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+
+    .meta-item {
+      background: rgba(255, 255, 255, 0.04);
+      border: 1px solid rgba(255, 255, 255, 0.08);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .meta-item strong {
+      display: block;
+      font-size: 15px;
+      margin-bottom: 2px;
+    }
+
+    .meta-item span {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .btn-primary {
+      width: 100%;
+      padding: 14px 18px;
+      border: none;
+      border-radius: 14px;
+      font-size: 16px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b), var(--accent-c));
+      transition: transform 0.15s ease, opacity 0.15s ease;
+    }
+
+    .btn-primary:active {
+      transform: scale(0.99);
+    }
+
+    .disclaimer {
+      margin-top: 12px;
+      text-align: center;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .progress-wrap {
+      margin-bottom: 18px;
+    }
+
+    .progress-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      color: var(--muted);
+      margin-bottom: 8px;
+    }
+
+    .progress-bar {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .progress-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-b));
+      transition: width 0.25s ease;
+    }
+
+    .question-title {
+      font-size: 18px;
+      line-height: 1.45;
+      margin: 0 0 16px;
+    }
+
+    .options {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .option-btn {
+      text-align: left;
+      width: 100%;
+      padding: 14px 15px;
+      border-radius: 14px;
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      background: rgba(255, 255, 255, 0.04);
+      color: var(--text);
+      font-size: 14px;
+      line-height: 1.5;
+      cursor: pointer;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover {
+      border-color: rgba(56, 189, 248, 0.6);
+      background: rgba(56, 189, 248, 0.08);
+    }
+
+    .result-badge {
+      display: inline-block;
+      padding: 4px 10px;
+      border-radius: 8px;
+      font-size: 12px;
+      background: rgba(168, 85, 247, 0.22);
+      color: #e9d5ff;
+      margin-bottom: 8px;
+    }
+
+    .persona-name {
+      margin: 0 0 6px;
+      font-size: 24px;
+    }
+
+    .persona-quote {
+      margin: 0 0 18px;
+      font-style: italic;
+      color: #cbd5e1;
+      font-size: 14px;
+    }
+
+    .dim-list {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .dim-row {
+      background: rgba(255, 255, 255, 0.03);
+      border-radius: 12px;
+      padding: 10px 12px;
+    }
+
+    .dim-head {
+      display: flex;
+      justify-content: space-between;
+      font-size: 13px;
+      margin-bottom: 6px;
+    }
+
+    .dim-track {
+      height: 8px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+    }
+
+    .dim-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, var(--accent-a), var(--accent-c));
+    }
+
+    .lock-box {
+      border: 1px dashed rgba(244, 114, 182, 0.55);
+      background: rgba(15, 17, 31, 0.85);
+      border-radius: 18px;
+      padding: 18px 15px;
+      margin-bottom: 14px;
+    }
+
+    .lock-title {
+      font-size: 15px;
+      font-weight: 700;
+      text-align: center;
+      margin: 0 0 10px;
+    }
+
+    .blur-preview {
+      filter: blur(5px);
+      user-select: none;
+      font-size: 13px;
+      line-height: 1.65;
+      color: var(--muted);
+      margin-bottom: 14px;
+    }
+
+    .lock-tip {
+      font-size: 13px;
+      color: #e2e8f0;
+      text-align: center;
+      margin: 0 0 12px;
+      line-height: 1.5;
+    }
+
+    .code-row {
+      display: flex;
+      gap: 10px;
+      align-items: center;
+    }
+
+    .code-input {
+      flex: 1;
+      min-width: 0;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      background: rgba(255, 255, 255, 0.06);
+      color: #fff;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .code-input:focus {
+      border-color: var(--accent-a);
+    }
+
+    .code-btn {
+      padding: 12px 18px;
+      border: none;
+      border-radius: 12px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #fff;
+      cursor: pointer;
+      background: linear-gradient(90deg, var(--accent-b), var(--accent-c));
+      white-space: nowrap;
+    }
+
+    .error-msg {
+      margin-top: 8px;
+      font-size: 12px;
+      color: #fda4af;
+      min-height: 18px;
+    }
+
+    .unlocked-box {
+      display: none;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+      background: rgba(20, 83, 45, 0.22);
+      border-radius: 18px;
+      padding: 18px 16px;
+      margin-bottom: 14px;
+    }
+
+    .unlocked-box.active {
+      display: block;
+    }
+
+    .report-section {
+      margin-bottom: 14px;
+    }
+
+    .report-section:last-child {
+      margin-bottom: 0;
+    }
+
+    .report-section h3 {
+      margin: 0 0 6px;
+      font-size: 14px;
+      color: #86efac;
+    }
+
+    .report-section p {
+      margin: 0;
+      font-size: 14px;
+      line-height: 1.65;
+      color: #f1f5f9;
+    }
+
+    .action-row {
+      display: flex;
+      gap: 10px;
+      margin-top: 10px;
+    }
+
+    .btn-secondary {
+      flex: 1;
+      padding: 12px 14px;
+      border-radius: 12px;
+      border: 1px solid rgba(255, 255, 255, 0.16);
+      background: rgba(255, 255, 255, 0.06);
+      color: var(--text);
+      font-size: 14px;
+      cursor: pointer;
+    }
+
+    .hidden {
+      display: none;
+    }
+
+    @media (max-width: 480px) {
+      .panel {
+        padding: 20px 15px;
+        border-radius: 18px;
+      }
+
+      h1 {
+        font-size: 21px;
+      }
+
+      .code-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+      }
+
+      .code-input,
+      .code-btn {
+        width: 100%;
+        box-sizing: border-box;
+      }
+
+      .code-btn {
+        padding: 12px 16px;
+        text-align: center;
+      }
+
+      .action-row {
+        flex-direction: column;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <section id="introView" class="panel">
+      <div class="tag-pill">2026 年底精神状态盘点</div>
+      <h1>你的 2026 年度精神状态 & 社交自嘲人设</h1>
+      <p class="subtitle">
+        不讲大道理，专戳真实瞬间。8 道日常情境题，测出你今年最真实的精神状态、社交防线与自嘲人设，解锁专属鉴定卡。
+      </p>
+
+      <div class="meta-grid">
+        <div class="meta-item">
+          <strong>8 题</strong>
+          <span>日常真实场景</span>
+        </div>
+        <div class="meta-item">
+          <strong>60 秒</strong>
+          <span>免费先测标签</span>
+        </div>
+        <div class="meta-item">
+          <strong>4 人设</strong>
+          <span>专属自嘲鉴定</span>
+        </div>
+        <div class="meta-item">
+          <strong>口令解锁</strong>
+          <span>查看完整报告</span>
+        </div>
+      </div>
+
+      <button id="startBtn" class="btn-primary">免费开始测试</button>
+      <div class="disclaimer">仅供娱乐自测与社交分享，不构成专业心理评估</div>
+    </section>
+
+    <section id="quizView" class="panel hidden">
+      <div class="progress-wrap">
+        <div class="progress-top">
+          <span id="qCounter">第 1 / 8 题</span>
+          <span id="qPercent">0%</span>
+        </div>
+        <div class="progress-bar">
+          <div id="progressFill" class="progress-fill"></div>
+        </div>
+      </div>
+
+      <h2 id="questionTitle" class="question-title"></h2>
+      <div id="optionsBox" class="options"></div>
+    </section>
+
+    <section id="resultView" class="panel hidden">
+      <div class="result-badge">2026 社交自嘲人设鉴定书</div>
+      <h2 id="personaName" class="persona-name"></h2>
+      <p id="personaQuote" class="persona-quote"></p>
+
+      <div id="dimList" class="dim-list"></div>
+
+      <div id="lockBox" class="lock-box">
+        <div class="lock-title">🔒 完整精神状态画像 & 年底避坑提示 已生成</div>
+        <div class="blur-preview">
+          2026 精神状态深度拆解、社交能量边界分析、年底容易踩坑的决策盲区，以及专属自嘲朋友圈文案模板，输入兑换码后即可完整查看。
+        </div>
+        <p class="lock-tip">输入自动发货获取的「专属解锁口令」即可展开完整报告</p>
+        <div class="code-row">
+          <input id="codeInput" type="text" class="code-input" placeholder="输入兑换码解锁完整报告（如 VIP2026）" />
+          <button id="unlockBtn" class="code-btn">立即解锁</button>
+        </div>
+        <div id="errorMsg" class="error-msg"></div>
+      </div>
+
+      <div id="unlockedBox" class="unlocked-box">
+        <div class="report-section">
+          <h3>2026 精神状态解析</h3>
+          <p id="reportState"></p>
+        </div>
+        <div class="report-section">
+          <h3>社交自嘲人设</h3>
+          <p id="reportSocial"></p>
+        </div>
+        <div class="report-section">
+          <h3>年底友情提示</h3>
+          <p id="reportTip"></p>
+        </div>
+      </div>
+
+      <div class="action-row">
+        <button id="restartBtn" class="btn-secondary">重新测试一次</button>
+      </div>
+      <div class="disclaimer">解锁后长按或手机截屏即可保存完整结果卡</div>
+    </section>
+  </div>
+
+  <script>
+    const QUESTIONS = [
+      {
+        title: "1. 临近下班突然收到一条“在吗？方便语音吗”，你的第一反应是？",
+        options: [
+          { text: "先回个“在，打字说就行”，心里已经把对方想说的事拆解了三遍", calm: 18, sprint: 6, clear: 14, recovery: 6 },
+          { text: "秒回或直接接起，趁着顺手把事情快速拍板推进完", calm: 8, sprint: 20, clear: 8, recovery: 6 },
+          { text: "等五分钟再回，先看看是不是非今天不可的假紧急", calm: 12, sprint: 4, clear: 20, recovery: 12 },
+          { text: "看一眼消息栏就当没看见，等电量回血了再说", calm: 10, sprint: 4, clear: 10, recovery: 20 }
+        ]
+      },
+      {
+        title: "2. 计划好周末彻底躺平休息，结果突然冒出个新想法或新任务，你会？",
+        options: [
+          { text: "列个极简清单，算好时间成本再决定动不动手", calm: 18, sprint: 8, clear: 14, recovery: 6 },
+          { text: "根本躺不住，直接进入冲刺状态一口气干到深夜", calm: 6, sprint: 22, clear: 6, recovery: 4 },
+          { text: "先记下来存着，清醒评估一下这事值不值得牺牲休息", calm: 12, sprint: 6, clear: 20, recovery: 10 },
+          { text: "告诉自己“先睡饱再说”，身体优先于一切", calm: 10, sprint: 4, clear: 10, recovery: 20 }
+        ]
+      },
+      {
+        title: "3. 群聊里有人开始焦虑或带节奏，你通常处于什么状态？",
+        options: [
+          { text: "默默当旁观者，情绪基本不被带跑，心里挺稳", calm: 20, sprint: 6, clear: 14, recovery: 8 },
+          { text: "懒得陪聊废话，直接给解决方案或切去干正事", calm: 10, sprint: 18, clear: 12, recovery: 6 },
+          { text: "一眼看穿情绪放大效应，顺手把聊天窗口静音", calm: 14, sprint: 4, clear: 22, recovery: 10 },
+          { text: "划走退出群聊，保留自己的安静空间", calm: 12, sprint: 4, clear: 12, recovery: 18 }
+        ]
+      },
+      {
+        title: "4. 忙完一段高强度事务后，你最典型的恢复方式是？",
+        options: [
+          { text: "复盘一下得失，把乱七八糟的线索归档理顺", calm: 18, sprint: 8, clear: 14, recovery: 8 },
+          { text: "还没缓过劲来，脑子里已经在盘算下一波动作", calm: 8, sprint: 20, clear: 8, recovery: 4 },
+          { text: "彻底放空，不看信息、不回消息、不作任何决定", calm: 12, sprint: 4, clear: 14, recovery: 20 },
+          { text: "挑一件最轻松的小事做，慢慢把状态调回来", calm: 14, sprint: 6, clear: 14, recovery: 16 }
+        ]
+      },
+      {
+        title: "5. 面对一个看似很热闹、但规则和回报都不太清晰的机会，你会？",
+        options: [
+          { text: "先拆解底层逻辑和风险边界，不盲目跟风", calm: 18, sprint: 6, clear: 18, recovery: 6 },
+          { text: "先搭个最小原型跑通试试，用结果说话", calm: 8, sprint: 20, clear: 10, recovery: 6 },
+          { text: "看得很透：热闹多半是别人的，自己只挑确定性高的", calm: 14, sprint: 4, clear: 22, recovery: 10 },
+          { text: "不凑这个热闹，守住自己的节奏更重要", calm: 12, sprint: 4, clear: 14, recovery: 18 }
+        ]
+      },
+      {
+        title: "6. 如果用一句话概括你 2026 年的社交存在感，最像哪句？",
+        options: [
+          { text: "平时不声不响，关键时刻稳稳托住全场", calm: 20, sprint: 8, clear: 12, recovery: 8 },
+          { text: "平时像隐身，一出现就是带着新进度条来的", calm: 8, sprint: 20, clear: 10, recovery: 6 },
+          { text: "嘴上客气附和，心里门儿清什么事该认真", calm: 14, sprint: 6, clear: 20, recovery: 8 },
+          { text: "已读乱回或者干脆潜水，主打一个低耗能", calm: 10, sprint: 4, clear: 12, recovery: 20 }
+        ]
+      },
+      {
+        title: "7. 当计划被打乱、出现突发状况时，你最不容易出现哪一种表现？",
+        options: [
+          { text: "慌乱甩锅——我更习惯先看现状还能怎么接住", calm: 20, sprint: 8, clear: 14, recovery: 8 },
+          { text: "原地停摆——我往往会顺势加快节奏把缺口补上", calm: 10, sprint: 20, clear: 10, recovery: 6 },
+          { text: "自我感动式熬夜——我通常能较快看清值不值得硬扛", calm: 14, sprint: 6, clear: 20, recovery: 10 },
+          { text: "强行社交解释——我更倾向于少说多做、先稳住自己", calm: 12, sprint: 6, clear: 14, recovery: 18 }
+        ]
+      },
+      {
+        title: "8. 到了年底回看这一年，你最想对 2026 的自己说一句什么？",
+        options: [
+          { text: "这一年风浪不少，但你扛得住、理得清，算稳的", calm: 20, sprint: 8, clear: 14, recovery: 8 },
+          { text: "冲得够猛也够快，接下来记得给刹车留点余量", calm: 8, sprint: 22, clear: 10, recovery: 6 },
+          { text: "很多套路没白看，清醒地选自己要的就很值", calm: 14, sprint: 6, clear: 22, recovery: 8 },
+          { text: "能照顾好自己的情绪和体力，就已经赢麻了", calm: 12, sprint: 4, clear: 12, recovery: 22 }
+        ]
+      }
+    ];
+
+    const PERSONAS = [
+      {
+        key: "calm",
+        name: "年度冷静控场王",
+        quote: "“外面风吹雨打，我心里自有算盘。”",
+        state: "你的 2026 精神状态偏向高稳态拆解型：面对复杂局面和突发变化，不容易被情绪裹挟，习惯先理清结构与优先级再行动。",
+        social: "社交自嘲人设是“隐形控场员”——平时话不多，但只要到了关键节点，大家都会下意识等你拍板或给个准话。",
+        tip: "稳是你的核心优势，但别把所有人的情绪和杂事都揽到自己身上，分清“我能扛”和“该我扛”。"
+      },
+      {
+        key: "sprint",
+        name: "高能冲刺选手",
+        quote: "“平时省电待机，关键时刻直接拉满！”",
+        state: "你的 2026 精神状态属于典型的“节点爆发型”：一旦认准目标或遇到机会，推进速度和执行力都会突然飙升。",
+        social: "社交自嘲人设是“闪现型选手”——朋友圈或群里平时安静如鸡，一冒头不是在搞新动作，就是在赶往下一个现场的路上。",
+        tip: "冲刺很爽，记得给刹车片留点余量，别每次都把自己干到电量告警才想起休息。"
+      },
+      {
+        key: "clear",
+        name: "人间清醒观察家",
+        quote: "“我看得明白，但我懒得拆穿。”",
+        state: "你的 2026 精神状态主打“高通透度”：对噪音、无效社交和夸张叙事有很强的过滤能力，能较快看清事情的真实成本。",
+        social: "社交自嘲人设是“温和旁观者”——表面上礼貌周全、不扫兴，心里其实已经把局势和人心算得明明白白。",
+        tip: "清醒能帮你避开很多坑，但也别过度审视一切，偶尔允许自己糊涂一点、开心一点。"
+      },
+      {
+        key: "recovery",
+        name: "弹性回血大师",
+        quote: "“电量不足就回血，绝不在低电量硬撑。”",
+        state: "你的 2026 精神状态强调“可持续续航”：比起短期透支，你更看重能量回补和身心节奏，懂得及时止损与抽离。",
+        social: "社交自嘲人设是“低功耗潜水艇”——社交电量有限，回消息靠缘分，独处和恢复才是你真正的刚需。",
+        tip: "回血能力是长期主义的底气，年底别因为外界节奏快就乱了自己的作息与边界。"
+      }
+    ];
+
+    const VALID_CODES = ["VIP2026", "2026VIP", "UNLOCK2026"];
+
+    let currentIndex = 0;
+    let scores = { calm: 0, sprint: 0, clear: 0, recovery: 0 };
+
+    const introView = document.getElementById("introView");
+    const quizView = document.getElementById("quizView");
+    const resultView = document.getElementById("resultView");
+    const startBtn = document.getElementById("startBtn");
+    const qCounter = document.getElementById("qCounter");
+    const qPercent = document.getElementById("qPercent");
+    const progressFill = document.getElementById("progressFill");
+    const questionTitle = document.getElementById("questionTitle");
+    const optionsBox = document.getElementById("optionsBox");
+    const personaName = document.getElementById("personaName");
+    const personaQuote = document.getElementById("personaQuote");
+    const dimList = document.getElementById("dimList");
+    const lockBox = document.getElementById("lockBox");
+    const unlockedBox = document.getElementById("unlockedBox");
+    const codeInput = document.getElementById("codeInput");
+    const unlockBtn = document.getElementById("unlockBtn");
+    const errorMsg = document.getElementById("errorMsg");
+    const restartBtn = document.getElementById("restartBtn");
+
+    function startQuiz() {
+      currentIndex = 0;
+      scores = { calm: 0, sprint: 0, clear: 0, recovery: 0 };
+      introView.classList.add("hidden");
+      resultView.classList.add("hidden");
+      quizView.classList.remove("hidden");
+      renderQuestion();
+    }
+
+    function renderQuestion() {
+      const q = QUESTIONS[currentIndex];
+      const pct = Math.round((currentIndex / QUESTIONS.length) * 100);
+      qCounter.textContent = `第 ${currentIndex + 1} / ${QUESTIONS.length} 题`;
+      qPercent.textContent = `${pct}%`;
+      progressFill.style.width = `${pct}%`;
+      questionTitle.textContent = q.title;
+      optionsBox.innerHTML = "";
+
+      q.options.forEach((opt) => {
+        const btn = document.createElement("button");
+        btn.className = "option-btn";
+        btn.textContent = opt.text;
+        btn.addEventListener("click", () => {
+          scores.calm += opt.calm;
+          scores.sprint += opt.sprint;
+          scores.clear += opt.clear;
+          scores.recovery += opt.recovery;
+          currentIndex += 1;
+          if (currentIndex < QUESTIONS.length) {
+            renderQuestion();
+          } else {
+            showResult();
+          }
+        });
+        optionsBox.appendChild(btn);
+      });
+    }
+
+    function normalizePercent(val) {
+      const scaled = Math.round(35 + (val / 160) * 63);
+      return Math.min(98, Math.max(35, scaled));
+    }
+
+    function showResult() {
+      quizView.classList.add("hidden");
+      resultView.classList.remove("hidden");
+
+      const dims = [
+        { key: "calm", label: "冷静控场指数", val: normalizePercent(scores.calm) },
+        { key: "sprint", label: "高能冲刺指数", val: normalizePercent(scores.sprint) },
+        { key: "clear", label: "人间清醒指数", val: normalizePercent(scores.clear) },
+        { key: "recovery", label: "弹性回血指数", val: normalizePercent(scores.recovery) }
+      ];
+
+      const topDim = [...dims].sort((a, b) => b.val - a.val)[0];
+      const persona = PERSONAS.find((p) => p.key === topDim.key) || PERSONAS[0];
+
+      personaName.textContent = persona.name;
+      personaQuote.textContent = persona.quote;
+
+      dimList.innerHTML = dims
+        .map(
+          (d) => `
+          <div class="dim-row">
+            <div class="dim-head">
+              <span>${d.label}</span>
+              <strong>${d.val}%</strong>
+            </div>
+            <div class="dim-track">
+              <div class="dim-fill" style="width: ${d.val}%"></div>
+            </div>
+          </div>
+        `
+        )
+        .join("");
+
+      document.getElementById("reportState").textContent = persona.state;
+      document.getElementById("reportSocial").textContent = persona.social;
+      document.getElementById("reportTip").textContent = persona.tip;
+
+      lockBox.classList.remove("hidden");
+      unlockedBox.classList.remove("active");
+      codeInput.value = "";
+      errorMsg.textContent = "";
+    }
+
+    function handleUnlock() {
+      const inputVal = (codeInput.value || "").trim().toUpperCase();
+      if (!inputVal) {
+        errorMsg.textContent = "请先输入兑换码（测试口令：VIP2026）";
+        return;
+      }
+      if (VALID_CODES.includes(inputVal)) {
+        errorMsg.textContent = "";
+        lockBox.classList.add("hidden");
+        unlockedBox.classList.add("active");
+      } else {
+        errorMsg.textContent = "兑换码不正确，请核对后重试（测试可用 VIP2026）";
+      }
+    }
+
+    startBtn.addEventListener("click", startQuiz);
+    unlockBtn.addEventListener("click", handleUnlock);
+    codeInput.addEventListener("keydown", (e) => {
+      if (e.key === "Enter") handleUnlock();
+    });
+    restartBtn.addEventListener("click", startQuiz);
+  </script>
+</body>
+</html>
